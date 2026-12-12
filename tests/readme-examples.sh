@@ -49,8 +49,9 @@ run_example() {
     return
   fi
   local input="${BASH_REMATCH[1]}"
+  local arg_text="${BASH_REMATCH[2]}"
   local -a args
-  read -r -a args <<<"${BASH_REMATCH[2]}"
+  read -r -a args < <(printf '%s\n' "$arg_text")
   if [ "${#expected_lines[@]}" -eq 0 ]; then
     echo "NG: 期待出力がありません: ${command_line}" >&2
     failed=$((failed + 1))
