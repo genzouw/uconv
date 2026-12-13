@@ -28,16 +28,16 @@ No installation is required.
 ## Usage
 
 ```bash
-$ echo aiueo | docker run -i genzouw/uconv -x hiragana
+$ echo aiueo | docker run -i --rm genzouw/uconv -x hiragana
 あいうえお
 
-$ echo aiueo | docker run -i genzouw/uconv -x katakana
+$ echo aiueo | docker run -i --rm genzouw/uconv -x katakana
 アイウエオ
 
-$ echo あいうえお | docker run -i genzouw/uconv -x latin
+$ echo あいうえお | docker run -i --rm genzouw/uconv -x latin
 aiueo
 
-$ echo あいうえお | docker run -i genzouw/uconv -x katakana
+$ echo あいうえお | docker run -i --rm genzouw/uconv -x katakana
 アイウエオ
 ```
 
