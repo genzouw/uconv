@@ -2,7 +2,7 @@ name: docker-build
 
 # hadolint / trivy はイメージをビルドしないため、ICU の変換データが欠けても検出できない。
 # 実際にビルドして README の Usage の例を実行し、README に書いた出力と一致するかを確かめる。
-# paths フィルタを付けているため、必須チェックには追加しない (対象外の PR がマージできなくなる)。
+# 必須チェックにしてもマージを塞がないよう、pull_request には paths フィルタを付けず、PR ごとに必ず報告する。
 on:
   push:
     branches: [main, master]
@@ -13,11 +13,6 @@ on:
       - '.github/workflows/docker-build.yml'
   pull_request:
     branches: [main, master]
-    paths:
-      - 'Dockerfile'
-      - 'README.md'
-      - 'tests/readme-examples.sh'
-      - '.github/workflows/docker-build.yml'
   workflow_dispatch:
 
 concurrency:
