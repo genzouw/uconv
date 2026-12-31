@@ -1,10 +1,6 @@
 # uconv
 
-[![Docker Cloud build status](https://img.shields.io/docker/cloud/build/genzouw/uconv?style=for-the-badge)](https://hub.docker.com/r/genzouw/uconv/)
 [![Docker Pulls](https://img.shields.io/docker/pulls/genzouw/uconv.svg?style=for-the-badge)](https://hub.docker.com/r/genzouw/uconv/)
-[![Docker Cloud Automated build](https://img.shields.io/docker/cloud/automated/genzouw/uconv.svg?style=for-the-badge)](https://hub.docker.com/r/genzouw/uconv/)
-
-[![dockeri.co](https://dockeri.co/image/genzouw/uconv)](https://hub.docker.com/r/genzouw/uconv)
 
 ## Description
 
