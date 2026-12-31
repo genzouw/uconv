@@ -48,6 +48,9 @@ jobs:
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
         with:
           platforms: arm64
+          # --privileged で実行するため、ダイジェストで固定する。
+          # 更新は .github/renovate.json の customManagers で追従する。
+          image: docker.io/tonistiigi/binfmt:latest@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
           # 公開するイメージのビルドに、ほかの実行が書いたキャッシュを使わない。
           cache-image: false
       - name: docker build

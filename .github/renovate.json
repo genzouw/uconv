@@ -22,6 +22,17 @@
     "schedule": [],
     "addLabels": ["security"]
   },
+  "customManagers": [
+    {
+      "description": "setup-qemu-action の with.image で固定した binfmt イメージのダイジェストを追従する",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/docker-build\\.yml$/"],
+      "matchStrings": [
+        "image: (?<depName>docker\\.io/tonistiigi/binfmt):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
   "packageRules": [
     {
       "description": [
