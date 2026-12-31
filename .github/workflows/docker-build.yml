@@ -104,6 +104,7 @@ jobs:
       - name: main の Dockerfile と同じ内容かを確かめる
         id: dockerfile
         # 古い実行を再実行したときに、latest を前の Dockerfile のイメージへ戻さない。
+        # Dockerfile が同じ古い実行は防げないため、再実行の前に、より新しい公開が無いことを確かめる。
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
