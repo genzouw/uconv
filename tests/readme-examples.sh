@@ -4,7 +4,7 @@
 #
 # 使い方: bash tests/readme-examples.sh <イメージ名>
 #
-# 例は「$ echo <入力> | docker run -i --rm genzouw/uconv <uconv の引数>」の 1 行と、
+# 例は「$ echo <入力> | docker run -i --rm ghcr.io/genzouw/uconv <uconv の引数>」の 1 行と、
 # 続く空行までの期待出力からなる。README の行はシェルとして実行せず、この形に合う行だけを分解して実行する。
 # 形に合わない行、期待出力の無い例、例が 0 件の README は失敗にする (検証しないまま成功扱いにしないため)。
 set -euo pipefail
@@ -18,7 +18,7 @@ readme="$(cd "$(dirname "$0")/.." && pwd)/README.md"
 
 # 入力は空白を含まない 1 語、引数は英数字・空白・_・- だけに限る。
 # 形に --rm を含めるため、README の例から --rm が消えても失敗する。
-example_pattern='^[$] echo ([^ ]+) [|] docker run -i --rm genzouw/uconv ([A-Za-z0-9_ -]+)$'
+example_pattern='^[$] echo ([^ ]+) [|] docker run -i --rm ghcr[.]io/genzouw/uconv ([A-Za-z0-9_ -]+)$'
 
 work_dir="$(mktemp -d)"
 trap 'rm -rf "$work_dir"' EXIT
@@ -59,7 +59,7 @@ run_example() {
   fi
   printf '%s\n' "${expected_lines[@]}" >"$work_dir/expected"
 
-  # --pull=never: イメージが手元に無いときに、Docker Hub の公開イメージを pull して検証しないようにする
+  # --pull=never: イメージが手元に無いときに、レジストリの公開イメージを pull して検証しないようにする
   local status=0
   printf '%s\n' "$input" |
     docker run --pull=never -i --rm "$image" "${args[@]}" >"$work_dir/stdout" 2>"$work_dir/stderr" ||
